@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "454345697729",
+    "project_id": "spendsnap-24ea6",
+    "storage_bucket": "spendsnap-24ea6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454345697729:android:a9b53cda2d4daaa54fa740",
+        "android_client_info": {
+          "package_name": "com.example.spendsnap"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454345697729-fssdvuj7ahk12oijo2le93a11ti0u9th.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.spendsnap",
+            "certificate_hash": "4e8dc66259fd4dc3918394e4158a708fdd3f1395"
+          }
+        },
+        {
+          "client_id": "454345697729-0hiu5486gnl2396p414g559ofirq0jmb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArXMnIo2xlBpZkc6duLktCvwqxcQq04Pc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454345697729-0hiu5486gnl2396p414g559ofirq0jmb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
