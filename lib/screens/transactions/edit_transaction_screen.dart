@@ -1,3 +1,18 @@
+/// # Edit Transaction Screen
+/// 
+/// Form for editing existing transactions.
+/// Currently not actively used but available for enhancement.
+/// 
+/// **Potential Features:**
+/// - Edit amount
+/// - Edit category
+/// - Edit notes
+/// - Change transaction type
+/// - Update timestamp
+/// 
+/// **Note:** This screen can be implemented to allow users to
+/// modify transactions after creation, with proper budget recalculation.
+
 import 'package:flutter/material.dart';
 
 class EditTransactionScreen
@@ -29,7 +44,7 @@ class _EditTransactionScreenState
         title:
         const Text("Edit"),
         backgroundColor:
-        Colors.green,
+        const Color(0xFF7C3AED),
       ),
 
       body: Padding(

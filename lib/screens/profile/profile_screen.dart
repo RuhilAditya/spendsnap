@@ -1,3 +1,33 @@
+/// # Profile Screen
+/// 
+/// User profile and settings page.
+/// Displays user information and app settings.
+/// 
+/// **Features:**
+/// - Display current user email
+/// - Dark mode toggle switch
+/// - Sign out button
+/// - Theme persistence (can be enhanced)
+/// 
+/// **Settings:**
+/// - Dark Mode: Toggle between light and dark themes
+///   - Controlled by ThemeProvider
+///   - Changes app theme in real-time
+///   - Affects entire app including all screens
+/// 
+/// **User Actions:**
+/// - Toggle Dark Mode: Immediate theme switch
+/// - Sign Out: Clears Firebase session, returns to AuthScreen
+/// 
+/// **Navigation:**
+/// - Accessible from Home screen tab
+/// - Sign out returns to AuthScreen
+/// 
+/// **Design:**
+/// - User avatar with circle
+/// - Profile option items with icons
+/// - Responsive layout
+
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
@@ -5,18 +35,22 @@ import 'package:provider/provider.dart';
 import '../../providers/theme_provider.dart';
 import '../auth/auth_screen.dart';
 
+/// Displays user profile and settings.
 class ProfilePage
     extends StatelessWidget {
   const ProfilePage(
       {super.key});
 
+  /// Logs the user out of Firebase and clears the navigation stack to return to AuthScreen
   Future<void> logout(
       BuildContext context) async {
+    // Call Firebase Auth to terminate the session
     await FirebaseAuth.instance
         .signOut();
 
     if (!context.mounted) return;
 
+    // Remove all previous routes from the stack so user cannot go back to private pages
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
@@ -30,8 +64,10 @@ class ProfilePage
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Provider is used here to get both the state and the toggle function
     final themeProvider = Provider.of<ThemeProvider>(context);
 
+    // Get the current logged-in user from Firebase to display their email
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
@@ -42,6 +78,7 @@ class ProfilePage
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
+            // User Avatar Section
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -59,11 +96,13 @@ class ProfilePage
               ),
             ),
             const SizedBox(height: 20),
+            // User Email Display
             Text(
               user?.email ?? "User",
               style: theme.textTheme.titleLarge,
             ),
             const SizedBox(height: 40),
+            // Theme Settings: Toggle between light/dark mode
             _buildProfileOption(
               context,
               icon: Icons.dark_mode_rounded,
@@ -74,20 +113,8 @@ class ProfilePage
               ),
             ),
             const SizedBox(height: 16),
-            _buildProfileOption(
-              context,
-              icon: Icons.notifications_rounded,
-              title: "Notifications",
-              trailing: const Icon(Icons.chevron_right_rounded),
-            ),
-            const SizedBox(height: 16),
-            _buildProfileOption(
-              context,
-              icon: Icons.security_rounded,
-              title: "Security",
-              trailing: const Icon(Icons.chevron_right_rounded),
-            ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 24),
+            // Logout Action
             SizedBox(
               width: double.infinity,
               height: 56,

@@ -1,9 +1,53 @@
+/// # Add Goal Screen
+/// 
+/// Form for creating new financial goals.
+/// Users set target amounts, deadlines, and categories.
+/// 
+/// **Input Fields:**
+/// 1. **Emoji** - Visual representation (tappable circle)
+/// 2. **Goal Name** - Required, e.g., "New MacBook Air"
+/// 3. **Target Amount** - Required, total to save
+/// 4. **Category** - Selection from predefined options
+/// 5. **Deadline** - Date picker (future date)
+/// 
+/// **Category Options:**
+/// - Savings (default)
+/// - Travel
+/// - Tech
+/// - Emergency
+/// - Investment
+/// - Other
+/// 
+/// **Deadline:**
+/// - Date picker restricts to future dates
+/// - Minimum 30 days from now (default)
+/// - Can be set up to 10 years ahead
+/// 
+/// **Validation:**
+/// - All required fields must be filled
+/// - Amount must be positive number
+/// - Deadline must be in future
+/// 
+/// **On Success:**
+/// - Creates GoalModel with initial progress = 0
+/// - Saves to Firebase under user's goals collection
+/// - Returns to GoalsPage
+/// - List automatically refreshes
+/// 
+/// **Design:**
+/// - Clean form layout
+/// - Visual emoji selector
+/// - ChoiceChips for category
+/// - Material date picker
+/// - Responsive spacing
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../models/goal_model.dart';
 import '../../providers/goal_provider.dart';
 
+/// Form for creating new financial goals.
 class AddGoalScreen extends StatefulWidget {
   const AddGoalScreen({super.key});
 
@@ -18,6 +62,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
   final _emojiController = TextEditingController(text: "🎯");
   DateTime _selectedDate = DateTime.now().add(const Duration(days: 30));
   String _selectedCategory = 'Savings';
+  bool _loading = false;
 
   final List<String> _categories = ['Savings', 'Travel', 'Tech', 'Emergency', 'Investment', 'Other'];
 
@@ -152,13 +197,19 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _saveGoal,
+                  onPressed: _loading ? null : _saveGoal,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: theme.colorScheme.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  child: const Text("Create Goal", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  child: _loading
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                        )
+                      : const Text("Create Goal", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 ),
               ),
             ],
@@ -179,9 +230,24 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
         deadline: _selectedDate,
         emoji: _emojiController.text,
       );
-      
-      Provider.of<GoalProvider>(context, listen: false).addGoal(goal);
-      Navigator.pop(context);
+
+      setState(() => _loading = true);
+
+      Provider.of<GoalProvider>(context, listen: false)
+          .addGoal(goal)
+          .then((_) {
+        if (!mounted) return;
+        Navigator.pop(context);
+      }).catchError((error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Error: $error")),
+        );
+      }).whenComplete(() {
+        if (mounted) {
+          setState(() => _loading = false);
+        }
+      });
     }
   }
 }
